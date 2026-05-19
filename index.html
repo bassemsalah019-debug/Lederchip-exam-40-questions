@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digilians Leadership Skills — Interactive Study Guide & Exam Simulator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1629;
+    --bg3: #161e35;
+    --card: #1a2440;
+    --card2: #1f2b4a;
+    --border: rgba(99,179,237,0.15);
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e8edf5;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: rgba(0,212,255,0.15);
+    --glow2: rgba(124,58,237,0.15);
+  }
+  .light {
+    --bg: #f0f4ff;
+    --bg2: #e8eef8;
+    --bg3: #dde5f4;
+    --card: #ffffff;
+    --card2: #f8faff;
+    --border: rgba(99,130,200,0.2);
+    --accent1: #1d6fa4;
+    --accent2: #6d28d9;
+    --accent3: #059669;
+    --accent4: #d97706;
+    --accent5: #dc2626;
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #94a3b8;
+    --glow: rgba(29,111,164,0.08);
+    --glow2: rgba(109,40,217,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans', sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    transition:background 0.4s, color 0.4s;
+    overflow-x:hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  #navbar {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,14,26,0.85);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 24px; height:58px;
+    transition:background 0.4s;
+  }
+  .light #navbar { background:rgba(240,244,255,0.9); }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--accent1); letter-spacing:0.5px; }
+  .nav-links { display:flex; gap:6px; flex-wrap:wrap; }
+  .nav-links a {
+    color:var(--text2); font-size:12px; font-weight:500;
+    text-decoration:none; padding:5px 10px; border-radius:6px;
+    transition:all 0.2s; letter-spacing:0.3px;
+  }
+  .nav-links a:hover { background:var(--glow); color:var(--accent1); }
+  .nav-right { display:flex; align-items:center; gap:12px; }
+  #themeBtn {
+    background:var(--card); border:1px solid var(--border);
+    color:var(--text2); padding:6px 12px; border-radius:8px;
+    cursor:pointer; font-size:13px; transition:all 0.2s;
+  }
+  #themeBtn:hover { color:var(--accent1); border-color:var(--accent1); }
+  #progress-tracker {
+    font-size:12px; color:var(--accent3); font-weight:600;
+    font-family:'DM Mono',monospace;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main { padding-top:58px; }
+  section { padding:70px 24px; max-width:1000px; margin:0 auto; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:0 24px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 70%),
+                var(--bg);
+    position:relative; overflow:hidden;
+  }
+  .hero-grid {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+    background-size:60px 60px;
+    animation:gridMove 20s linear infinite;
+  }
+  @keyframes gridMove { from{transform:translateY(0)} to{transform:translateY(60px)} }
+  .hero-inner { position:relative; z-index:1; max-width:750px; }
+  .hero-badge {
+    display:inline-block; background:rgba(0,212,255,0.1);
+    border:1px solid rgba(0,212,255,0.3); color:var(--accent1);
+    padding:6px 18px; border-radius:50px; font-size:12px;
+    font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    margin-bottom:28px;
+    animation:fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    font-weight:900; line-height:1.1;
+    margin-bottom:18px;
+    animation:fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title span { color:var(--accent1); }
+  .hero-sub {
+    font-size:1.05rem; color:var(--text2); margin-bottom:10px;
+    animation:fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-credit {
+    font-size:0.85rem; color:var(--text3); margin-bottom:36px;
+    animation:fadeUp 0.6s 0.25s ease both;
+  }
+  .hero-credit strong { color:var(--accent4); }
+  .hero-stats {
+    display:flex; gap:28px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:40px;
+    animation:fadeUp 0.6s 0.3s ease both;
+  }
+  .stat-box {
+    background:var(--card); border:1px solid var(--border);
+    padding:14px 22px; border-radius:12px; min-width:110px;
+  }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--accent1); }
+  .stat-lbl { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:1px; }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation:fadeUp 0.6s 0.35s ease both; }
+  .btn-primary {
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    color:#fff; padding:13px 30px; border-radius:10px;
+    font-weight:600; font-size:14px; cursor:pointer;
+    border:none; text-decoration:none; display:inline-block;
+    transition:transform 0.2s, box-shadow 0.2s;
+    box-shadow:0 4px 20px rgba(0,212,255,0.25);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,212,255,0.35); }
+  .btn-secondary {
+    background:var(--card); color:var(--text); padding:13px 30px; border-radius:10px;
+    font-weight:600; font-size:14px; cursor:pointer;
+    border:1px solid var(--border); text-decoration:none; display:inline-block;
+    transition:all 0.2s;
+  }
+  .btn-secondary:hover { border-color:var(--accent1); color:var(--accent1); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+  /* ─── SECTION TITLES ─── */
+  .section-label {
+    font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent1); margin-bottom:10px;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900;
+    line-height:1.15; margin-bottom:14px;
+  }
+  .section-desc { color:var(--text2); max-width:620px; font-size:1rem; margin-bottom:42px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; padding:28px;
+    transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,0.35); box-shadow:0 12px 40px rgba(0,212,255,0.08); }
+
+  /* ─── MODULE SECTIONS ─── */
+  .module-header {
+    display:flex; align-items:center; gap:14px; cursor:pointer;
+    margin-bottom:0; padding:20px 28px;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    transition:all 0.25s;
+  }
+  .module-header:hover { border-color:var(--accent1); }
+  .module-num {
+    width:44px; height:44px; border-radius:12px; display:flex;
+    align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900;
+    flex-shrink:0;
+  }
+  .m1 { background:rgba(0,212,255,0.15); color:var(--accent1); }
+  .m2 { background:rgba(124,58,237,0.15); color:#a78bfa; }
+  .m3 { background:rgba(16,185,129,0.15); color:var(--accent3); }
+  .module-title-wrap { flex:1; }
+  .module-tag { font-size:11px; color:var(--text3); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+  .module-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; }
+  .module-chevron { color:var(--text3); font-size:18px; transition:transform 0.3s; }
+  .module-chevron.open { transform:rotate(180deg); }
+  .module-body {
+    background:var(--bg2); border:1px solid var(--border); border-top:none;
+    border-radius:0 0 16px 16px; padding:0 28px;
+    max-height:0; overflow:hidden; transition:max-height 0.6s ease, padding 0.3s;
+  }
+  .module-body.open { max-height:9999px; padding:28px 28px; }
+  .module-body h3 {
+    font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--accent1);
+    margin:24px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border);
+  }
+  .module-body h3:first-child { margin-top:0; }
+  .module-body h4 { color:var(--accent4); font-size:0.95rem; margin:14px 0 6px; }
+  .module-body p { color:var(--text2); margin-bottom:12px; font-size:0.95rem; line-height:1.75; }
+  .module-body ul { color:var(--text2); padding-left:20px; margin-bottom:12px; }
+  .module-body ul li { margin-bottom:6px; font-size:0.93rem; }
+  .highlight { color:var(--accent1); font-weight:600; }
+  .important-note {
+    background:rgba(245,158,11,0.08); border-left:3px solid var(--accent4);
+    padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0;
+    font-size:0.92rem; color:var(--text2);
+  }
+  .important-note strong { color:var(--accent4); }
+
+  /* ─── TABLE ─── */
+  .styled-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:0.88rem; }
+  .styled-table th {
+    background:var(--card2); color:var(--accent1); padding:10px 14px;
+    text-align:left; font-weight:600; border:1px solid var(--border);
+  }
+  .styled-table td { padding:9px 14px; border:1px solid var(--border); color:var(--text2); vertical-align:top; }
+  .styled-table tr:hover td { background:rgba(0,212,255,0.03); }
+
+  /* ─── CONCEPT REVIEW GRID ─── */
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; }
+  .concept-card {
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:20px; transition:all 0.25s;
+  }
+  .concept-card:hover { border-color:var(--accent2); transform:translateY(-3px); }
+  .concept-icon { font-size:1.6rem; margin-bottom:10px; }
+  .concept-card h4 { font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+  .concept-card p { font-size:0.86rem; color:var(--text2); line-height:1.6; }
+
+  /* ─── GLOSSARY ─── */
+  .glossary-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .gloss-card {
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:18px; transition:all 0.2s;
+  }
+  .gloss-card:hover { border-color:var(--accent3); }
+  .gloss-term { font-weight:700; font-size:0.97rem; color:var(--accent3); margin-bottom:6px; }
+  .gloss-def { font-size:0.86rem; color:var(--text2); line-height:1.6; margin-bottom:6px; }
+  .gloss-simple {
+    font-size:0.82rem; color:var(--accent4); font-style:italic;
+    border-top:1px solid var(--border); padding-top:6px; margin-top:6px;
+  }
+
+  /* ─── QUIZ ─── */
+  #quiz-section { background:var(--bg2); border-radius:24px; padding:50px 32px; max-width:900px; margin:0 auto; }
+  .quiz-header { text-align:center; margin-bottom:36px; }
+  .quiz-meta {
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .quiz-meta-item {
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 18px; font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:7px;
+  }
+  .quiz-meta-item span { font-family:'DM Mono',monospace; color:var(--accent1); font-size:1.1rem; }
+
+  /* Progress bar */
+  .progress-bar-wrap { background:var(--bg3); border-radius:50px; height:6px; margin-bottom:28px; overflow:hidden; }
+  .progress-bar-fill {
+    height:100%; border-radius:50px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    transition:width 0.5s ease;
+  }
+
+  /* Question navigator */
+  #q-navigator {
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom:24px; justify-content:center;
+  }
+  .qnav-btn {
+    width:32px; height:32px; border-radius:7px; border:1px solid var(--border);
+    background:var(--card); color:var(--text2); font-size:11px; font-weight:600;
+    cursor:pointer; transition:all 0.15s; font-family:'DM Mono',monospace;
+  }
+  .qnav-btn.current { background:var(--accent1); color:#000; border-color:var(--accent1); }
+  .qnav-btn.answered { background:rgba(16,185,129,0.2); color:var(--accent3); border-color:var(--accent3); }
+  .qnav-btn.wrong { background:rgba(239,68,68,0.2); color:var(--accent5); border-color:var(--accent5); }
+
+  /* Question card */
+  #question-card {
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:32px; margin-bottom:22px;
+    animation:slideIn 0.4s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+  .q-meta { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+  .q-badge {
+    padding:3px 10px; border-radius:50px; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1px;
+  }
+  .q-badge.easy { background:rgba(16,185,129,0.15); color:var(--accent3); }
+  .q-badge.medium { background:rgba(245,158,11,0.15); color:var(--accent4); }
+  .q-badge.hard { background:rgba(239,68,68,0.15); color:var(--accent5); }
+  .q-module { font-size:11px; color:var(--text3); }
+  .q-num { font-family:'DM Mono',monospace; font-size:12px; color:var(--text3); margin-left:auto; }
+  .q-text { font-size:1.05rem; font-weight:500; color:var(--text); line-height:1.65; margin-bottom:22px; }
+  .q-options { display:grid; gap:10px; }
+  .q-opt {
+    background:var(--bg3); border:1.5px solid var(--border); border-radius:12px;
+    padding:14px 18px; cursor:pointer; font-size:0.93rem; color:var(--text2);
+    transition:all 0.2s; display:flex; align-items:flex-start; gap:12px;
+    text-align:left; width:100%;
+  }
+  .q-opt:hover { border-color:var(--accent1); color:var(--text); background:var(--glow); }
+  .q-opt.selected { border-color:var(--accent1); background:rgba(0,212,255,0.1); color:var(--text); }
+  .q-opt.correct { border-color:var(--accent3); background:rgba(16,185,129,0.12); color:var(--accent3); }
+  .q-opt.wrong { border-color:var(--accent5); background:rgba(239,68,68,0.1); color:var(--accent5); }
+  .q-opt.show-correct { border-color:var(--accent3); background:rgba(16,185,129,0.08); }
+  .opt-letter {
+    width:24px; height:24px; border-radius:6px; background:var(--card2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'DM Mono',monospace; font-size:12px; font-weight:700;
+    color:var(--text3); flex-shrink:0; margin-top:1px;
+  }
+  .q-opt.correct .opt-letter { background:var(--accent3); color:#000; }
+  .q-opt.wrong .opt-letter { background:var(--accent5); color:#fff; }
+
+  /* Explanation */
+  #explanation {
+    background:var(--bg3); border:1px solid var(--border); border-radius:14px;
+    padding:20px; margin-bottom:22px; display:none;
+  }
+  #explanation.show { display:block; animation:fadeUp 0.3s ease; }
+  .exp-title { font-weight:700; color:var(--accent3); margin-bottom:8px; font-size:0.9rem; }
+  .exp-text { font-size:0.9rem; color:var(--text2); line-height:1.7; }
+
+  /* Quiz controls */
+  .quiz-controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .quiz-btn {
+    padding:12px 26px; border-radius:10px; font-weight:700; font-size:13px;
+    cursor:pointer; border:none; transition:all 0.2s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-next { background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; box-shadow:0 4px 15px rgba(0,212,255,0.2); }
+  .btn-next:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,212,255,0.3); }
+  .btn-prev { background:var(--card); color:var(--text2); border:1px solid var(--border); }
+  .btn-prev:hover { border-color:var(--accent1); color:var(--accent1); }
+  .btn-prev:disabled, .btn-next:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+  .live-score { font-family:'DM Mono',monospace; font-size:1rem; font-weight:700; color:var(--accent3); }
+
+  /* Results screen */
+  #result-screen {
+    display:none; text-align:center; padding:30px;
+    animation:fadeUp 0.5s ease;
+  }
+  .result-circle {
+    width:140px; height:140px; border-radius:50%; margin:0 auto 24px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:4px solid var(--accent1);
+    background:radial-gradient(circle, rgba(0,212,255,0.1), transparent);
+    position:relative;
+  }
+  .result-pct { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:var(--accent1); }
+  .result-lbl { font-size:11px; color:var(--text3); letter-spacing:1px; }
+  .result-grade {
+    font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900;
+    margin-bottom:12px;
+  }
+  .result-msg { color:var(--text2); font-size:1rem; max-width:500px; margin:0 auto 28px; }
+  .result-stats {
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:28px;
+  }
+  .result-stat {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:14px 20px; min-width:100px;
+  }
+  .result-stat .num { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; }
+  .result-stat .lbl { font-size:11px; color:var(--text3); }
+  #retry-btn {
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    color:#fff; border:none; padding:14px 32px; border-radius:12px;
+    font-size:15px; font-weight:700; cursor:pointer; transition:all 0.2s;
+    box-shadow:0 4px 20px rgba(0,212,255,0.25);
+  }
+  #retry-btn:hover { transform:translateY(-2px); }
+
+  /* ─── FINAL REVIEW ─── */
+  .tip-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
+  .tip-card {
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:20px; transition:all 0.2s;
+  }
+  .tip-card:hover { border-color:var(--accent4); }
+  .tip-card h4 { color:var(--accent4); font-size:0.92rem; font-weight:700; margin-bottom:8px; }
+  .tip-card ul { color:var(--text2); padding-left:16px; }
+  .tip-card ul li { font-size:0.85rem; margin-bottom:5px; }
+  .priority-list { counter-reset:prio; }
+  .prio-item {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:14px 18px; margin-bottom:10px; display:flex; align-items:center; gap:14px;
+    counter-increment:prio; transition:all 0.2s;
+  }
+  .prio-item:hover { border-color:var(--accent2); }
+  .prio-item::before {
+    content:counter(prio); width:30px; height:30px; border-radius:8px;
+    background:var(--bg3); color:var(--accent2); font-weight:800;
+    font-family:'DM Mono',monospace; font-size:13px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .prio-text { font-size:0.9rem; color:var(--text2); }
+  .prio-text strong { color:var(--text); font-size:0.93rem; }
+
+  /* ─── TIMER ─── */
+  #timer-display {
+    font-family:'DM Mono',monospace; font-size:1.1rem; font-weight:700;
+    color:var(--accent4);
+  }
+  #timer-display.warning { color:var(--accent5); animation:pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ─── MOTIVATIONAL TOAST ─── */
+  #toast {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+    background:var(--card2); border:1px solid var(--border);
+    padding:12px 24px; border-radius:50px; font-size:13px; font-weight:600;
+    color:var(--text); z-index:200; transition:transform 0.4s ease;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3); pointer-events:none;
+  }
+  #toast.show { transform:translateX(-50%) translateY(0); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--card2); border-radius:50px; }
+  ::-webkit-scrollbar-thumb:hover { background:var(--accent1); }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:700px) {
+    .nav-links { display:none; }
+    section { padding:50px 16px; }
+    #quiz-section { padding:28px 16px; }
+    .hero-stats { gap:12px; }
+    .styled-table { font-size:0.78rem; }
+    .styled-table th,.styled-table td { padding:7px 10px; }
+  }
+
+  /* ─── MISC ─── */
+  .divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+  .tag {
+    display:inline-block; padding:3px 10px; border-radius:50px;
+    font-size:11px; font-weight:700; letter-spacing:0.5px; margin:2px;
+  }
+  .tag-blue { background:rgba(0,212,255,0.1); color:var(--accent1); }
+  .tag-purple { background:rgba(124,58,237,0.1); color:#a78bfa; }
+  .tag-green { background:rgba(16,185,129,0.1); color:var(--accent3); }
+  .tag-amber { background:rgba(245,158,11,0.1); color:var(--accent4); }
+  .tag-red { background:rgba(239,68,68,0.1); color:var(--accent5); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:600px){ .two-col { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">⚡ Digilians</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#modules">Lectures</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#quiz-wrap">Quiz</a>
+    <a href="#review">Review</a>
+  </div>
+  <div class="nav-right">
+    <div id="progress-tracker">0 / 40</div>
+    <button id="themeBtn" onclick="toggleTheme()">☀ Light</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Digilians · Leadership Skills Program</div>
+    <h1 class="hero-title">Interactive Study Guide<br><span>&amp; Exam Simulator</span></h1>
+    <p class="hero-sub">Modules 1 · 2 · 3 — Foundation, Styles &amp; Interpersonal Skills</p>
+    <p class="hero-credit">Designed by <strong>BASSEM SALAH</strong></p>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Modules</div></div>
+      <div class="stat-box"><div class="stat-num">40</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat-box"><div class="stat-num">30+</div><div class="stat-lbl">Key Terms</div></div>
+      <div class="stat-box"><div class="stat-num">60m</div><div class="stat-lbl">Est. Time</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#quiz-wrap" class="btn-primary">▶ Start Exam Simulator</a>
+      <a href="#modules" class="btn-secondary">📚 Study First</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- MODULES SECTION                              -->
+<!-- ════════════════════════════════════════════ -->
+<section id="modules" style="max-width:860px">
+  <div class="section-label">Course Content</div>
+  <h2 class="section-title">Lecture Summaries</h2>
+  <p class="section-desc">Deep-dive summaries of all three modules. Tap any module to expand full content.</p>
+
+  <!-- MODULE 1 -->
+  <div style="margin-bottom:12px">
+    <div class="module-header" onclick="toggleModule('m1')">
+      <div class="module-num m1">1</div>
+      <div class="module-title-wrap">
+        <div class="module-tag">Module One</div>
+        <div class="module-name">Foundation of Leadership</div>
+      </div>
+      <div class="module-chevron" id="chev-m1">▾</div>
+    </div>
+    <div class="module-body" id="body-m1">
+      <h3>What is Leadership?</h3>
+      <p><span class="highlight">Definition:</span> Leadership is the ability to influence, inspire, and guide others toward achieving a common goal. Unlike authority, leadership is NOT always tied to formal power — true leaders inspire, motivate, and build trust.</p>
+      <div class="important-note"><strong>Key Insight:</strong> Leadership is about empowering people, not controlling them. It occurs at ALL levels — you don't need a title to be a leader.</div>
+      <p><strong>Leadership involves three core elements:</strong> Vision, Influence, and Inspiration.</p>
+
+      <h3>Modern Leadership</h3>
+      <p>Modern leadership focuses on fostering <span class="highlight">agility, innovation, inclusivity, and ethical decision-making</span> in a fast-changing world. It involves a dynamic, human-centered approach that empowers teams through empathy, collaboration, and shared purpose — moving beyond top-down management to a networked and adaptive style.</p>
+
+      <h3>Self-Leadership</h3>
+      <p>Self-leadership is the practice of <span class="highlight">influencing yourself</span> to achieve goals using strategies like goal-setting, self-talk, and self-discipline to manage your thoughts, feelings, and actions. It forms the foundation for leading others — you must lead yourself before you can lead others.</p>
+
+      <h3>Leadership vs. Management</h3>
+      <table class="styled-table">
+        <tr><th>Leadership</th><th>Management</th></tr>
+        <tr><td>Focuses on vision</td><td>Focuses on execution</td></tr>
+        <tr><td>Inspires people</td><td>Coordinates people</td></tr>
+        <tr><td>Drives change &amp; innovation</td><td>Maintains stability &amp; control</td></tr>
+        <tr><td>Works through influence</td><td>Works through authority</td></tr>
+        <tr><td>Leads people</td><td>Manages work</td></tr>
+      </table>
+
+      <h3>Leading Without Authority</h3>
+      <p><strong>What it means:</strong> Influencing others and driving positive change even without a formal title like "manager." It's about impact, not hierarchy.</p>
+      <p>Instead of position power, you rely on: <span class="tag tag-blue">Relationships</span><span class="tag tag-purple">Credibility</span><span class="tag tag-green">Communication</span><span class="tag tag-amber">Initiative</span></p>
+      <h4>How to Lead Without Authority:</h4>
+      <ul>
+        <li><strong>Build Trust &amp; Relationships:</strong> Get to know colleagues, be reliable, and support others without expecting anything in return.</li>
+        <li><strong>Communicate Clearly and Confidently:</strong> Ask thoughtful questions, share ideas respectfully, and listen actively.</li>
+        <li><strong>Take Initiative:</strong> Volunteer for projects, spot problems and propose solutions. Don't wait to be told what to do.</li>
+        <li><strong>Become a Subject Matter Resource:</strong> Build expertise and become a go-to person. Lead through knowledge.</li>
+        <li><strong>Model a Growth Mindset:</strong> Embrace challenges, be open to feedback, and celebrate others' wins.</li>
+      </ul>
+
+      <h3>Growth Mindset vs. Fixed Mindset</h3>
+      <table class="styled-table">
+        <tr><th>Dimension</th><th>Growth Mindset</th><th>Fixed Mindset</th></tr>
+        <tr><td>Definition</td><td>Abilities can be developed through effort, learning, feedback</td><td>Abilities are static — you either have it or you don't</td></tr>
+        <tr><td>View of Challenges</td><td>Embraces them as opportunities to grow</td><td>Avoids them out of fear of failure</td></tr>
+        <tr><td>Response to Failure</td><td>Learns from failure and tries again</td><td>Sees failure as proof of inadequacy</td></tr>
+        <tr><td>Effort</td><td>Effort leads to mastery</td><td>Effort is pointless if not talented</td></tr>
+        <tr><td>Feedback</td><td>Seeks and uses feedback to improve</td><td>Ignores or gets defensive</td></tr>
+      </table>
+      <div class="important-note"><strong>Real Example:</strong> Ronaldo Mouchawar (Souq.com founder) — faced poor logistics and low trust, adapted with cash-on-delivery, scaled and sold to Amazon. Growth mindset in action: innovate, persist, turn problems into learning.</div>
+
+      <h4>8 Growth Mindset Behaviors of Leaders:</h4>
+      <ul>
+        <li>Embrace Challenges — view them as learning opportunities</li>
+        <li>Persist Through Setbacks — show grit, bounce back</li>
+        <li>Learn from Criticism — feedback = improvement tool</li>
+        <li>Value Effort — hard work leads to mastery</li>
+        <li>Adopt "Not Yet" Mindset — "I can't do this YET"</li>
+        <li>Seek Inspiration — find motivation in others' success</li>
+        <li>Focus on Process — learning over proving talent</li>
+        <li>Ask Questions — admitting you don't know is strength</li>
+      </ul>
+
+      <h3>Personal Traits of Leaders</h3>
+      <p>Common traits: <span class="tag tag-blue">Self-Awareness</span><span class="tag tag-purple">Integrity</span><span class="tag tag-green">Accountability</span><span class="tag tag-amber">Courage</span><span class="tag tag-red">Assertiveness</span><span class="tag tag-blue">Positive Outlook &amp; Passion</span><span class="tag tag-purple">Resilience</span><span class="tag tag-green">Continuous Learning</span><span class="tag tag-amber">Decisiveness</span></p>
+
+      <h3>Top 10 Skills for 2030 (WEF)</h3>
+      <p>The World Economic Forum identifies a blend of tech fluency and human-centric skills: AI &amp; Big Data, Cybersecurity, Tech Literacy, <span class="highlight">Creative Thinking, Resilience &amp; Agility, Lifelong Learning, Leadership, Analytical Thinking</span>, Talent Management, Environmental Stewardship. Analytical thinking and creativity top the list.</p>
+
+      <h3>Key Skills of Successful Leaders</h3>
+      <ul>
+        <li><strong>Communication:</strong> Clarity, honesty, motivation, active listening</li>
+        <li><strong>Decision-Making:</strong> Timely, informed, ethical, accountable choices</li>
+        <li><strong>Emotional Intelligence (EI):</strong> Self-awareness, self-regulation, empathy, social skills</li>
+        <li><strong>Conflict Resolution:</strong> Early intervention, mediation, respect, solution-oriented</li>
+        <li><strong>Adaptability:</strong> Flexibility, resilience, change leadership, continuous learning</li>
+        <li><strong>Team Building:</strong> Trust, empowerment, inclusivity, recognition</li>
+        <li><strong>Strategic Thinking:</strong> Vision-oriented, prioritization, systems thinking, innovation</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div style="margin-bottom:12px">
+    <div class="module-header" onclick="toggleModule('m2')">
+      <div class="module-num m2">2</div>
+      <div class="module-title-wrap">
+        <div class="module-tag">Module Two</div>
+        <div class="module-name">Leadership Styles</div>
+      </div>
+      <div class="module-chevron" id="chev-m2">▾</div>
+    </div>
+    <div class="module-body" id="body-m2">
+      <h3>Situational Leadership Model (Hersey &amp; Blanchard)</h3>
+      <p>Developed by <span class="highlight">Paul Hersey and Ken Blanchard</span>, this model holds that leaders should adjust their style — from directing to delegating — based on the <strong>performance readiness (competence + commitment)</strong> of their followers for a specific task. The key principle is adaptability: no single style fits all situations.</p>
+
+      <h4>Development Levels of Followers:</h4>
+      <table class="styled-table">
+        <tr><th>Level</th><th>Description</th><th>Matching Style</th></tr>
+        <tr><td><strong>D1</strong></td><td>Low competence, High commitment (new but eager)</td><td>S1 — Directing/Telling</td></tr>
+        <tr><td><strong>D2</strong></td><td>Some competence, Low commitment (knows a bit, lost motivation)</td><td>S2 — Coaching/Selling</td></tr>
+        <tr><td><strong>D3</strong></td><td>High competence, Variable commitment (skilled but unsure)</td><td>S3 — Supporting/Participating</td></tr>
+        <tr><td><strong>D4</strong></td><td>High competence, High commitment (expert &amp; motivated)</td><td>S4 — Delegating</td></tr>
+      </table>
+
+      <h4>The Four Leadership Styles (S1–S4):</h4>
+      <table class="styled-table">
+        <tr><th>Style</th><th>Description</th><th>Best For</th></tr>
+        <tr><td><strong>Directing (S1)</strong></td><td>High task focus, low support. Clear instructions, close supervision.</td><td>Inexperienced or new workers who are enthusiastic</td></tr>
+        <tr><td><strong>Coaching (S2)</strong></td><td>High task AND high support. Explains decisions, encourages buy-in.</td><td>Workers with some capability but lack confidence/motivation</td></tr>
+        <tr><td><strong>Supporting (S3)</strong></td><td>Low task, high support. Shares decision-making, workers have input.</td><td>Competent workers who may lack confidence or commitment</td></tr>
+        <tr><td><strong>Delegating (S4)</strong></td><td>Low task, low support. Leader hands off responsibility.</td><td>Highly skilled, experienced, self-motivated workers</td></tr>
+      </table>
+
+      <h4>3-Step Process for Using the Right Style:</h4>
+      <ul>
+        <li><strong>1. Identify the Task:</strong> Define the specific task and required skills</li>
+        <li><strong>2. Assess Readiness:</strong> Evaluate the employee's competence and commitment (D1–D4)</li>
+        <li><strong>3. Adapt Style:</strong> Match the leadership style (S1–S4) to the readiness level</li>
+      </ul>
+
+      <h3>Goleman's 6 Leadership Styles</h3>
+      <p>Daniel Goleman's model outlines six leadership styles based on <span class="highlight">emotional intelligence</span>. Each style can be effective depending on the situation — no single style is universally best.</p>
+
+      <table class="styled-table">
+        <tr><th>Style</th><th>Key Phrase</th><th>EI Competencies</th><th>Best Used When</th></tr>
+        <tr><td><strong>1. Coercive / Commanding</strong></td><td>"Do what I tell you"</td><td>Self-control, initiative</td><td>Crisis or turnaround</td></tr>
+        <tr><td><strong>2. Authoritative / Visionary</strong></td><td>"Come with me"</td><td>Self-confidence, empathy, change catalyst</td><td>New vision or direction needed</td></tr>
+        <tr><td><strong>3. Affiliative</strong></td><td>"People come first"</td><td>Empathy, communication</td><td>Heal rifts, improve morale</td></tr>
+        <tr><td><strong>4. Democratic</strong></td><td>"What do you think?"</td><td>Collaboration, communication</td><td>Gain input or build buy-in</td></tr>
+        <tr><td><strong>5. Pacesetting</strong></td><td>"Do as I do, now"</td><td>Initiative, conscientiousness</td><td>Highly motivated, skilled teams</td></tr>
+        <tr><td><strong>6. Coaching</strong></td><td>"Try this"</td><td>Empathy, self-awareness</td><td>Develop employees long-term</td></tr>
+      </table>
+
+      <h4>Detailed Characteristics:</h4>
+      <div class="two-col">
+        <div class="important-note">
+          <strong>Pacesetting:</strong> Holds high standards, obsessive about speed/quality, demands performance, little sympathy for poor performers, rescues situations by doing it themselves or giving detailed instructions.
+        </div>
+        <div class="important-note">
+          <strong>Commanding/Coercive:</strong> Gives lots of directives, rarely seeks input, tight control, corrective feedback, motivates through consequences of failure. Can ridicule "softer" styles.
+        </div>
+        <div class="important-note">
+          <strong>Visionary/Authoritative:</strong> Facilitates clear vision, solicits input without surrendering authority, "sells" the vision, influences by explaining &amp; describing, aligns team to vision.
+        </div>
+        <div class="important-note">
+          <strong>Affiliative:</strong> People over task, cares for the whole person, shares emotions appropriately, rewards personal behaviors as much as results.
+        </div>
+        <div class="important-note">
+          <strong>Democratic:</strong> Trusts team capability, invites decisions, reaches consensus, holds many meetings, rewards adequate performance, rarely gives negative feedback.
+        </div>
+        <div class="important-note">
+          <strong>Coaching:</strong> Helps identify strengths/weaknesses vs aspirations, agrees on roles in development, ongoing support/challenge/feedback, may trade short-term performance for long-term development.
+        </div>
+      </div>
+
+      <h4>When NOT to use each style:</h4>
+      <ul>
+        <li><strong>Visionary:</strong> Less effective when team is MORE experienced than the leader (use Democratic instead); can be overbearing if overused</li>
+        <li><strong>Coaching:</strong> Fails with employees not making effort, or who need lots of direction (use Pacesetting or Coercive instead)</li>
+        <li><strong>Democratic:</strong> Should NOT be used with inexperienced, incompetent, or uninformed people</li>
+        <li><strong>Affiliative:</strong> Not a substitute for addressing real performance issues</li>
+        <li><strong>Coercive:</strong> Very easily misused; should only be used when necessary</li>
+        <li><strong>Pacesetting:</strong> Best only for already-motivated, highly-skilled teams; can burn out others</li>
+      </ul>
+
+      <div class="important-note"><strong>Key Reminder:</strong> No style is universally right or wrong — what matters is contextual awareness. Great leaders assess: urgency of task, team's skill &amp; motivation, organizational culture, long-term vs short-term needs.</div>
+
+      <h3>Leveraging Strengths &amp; Understanding Blind Spots</h3>
+      <p>A <span class="highlight">Personal SWOT Analysis</span> is a self-assessment tool to evaluate your Strengths, Weaknesses, Opportunities, and Threats to improve personal and professional growth. After brainstorming and prioritizing, develop strategies for leveraging strengths, addressing weaknesses, seizing opportunities, and mitigating threats.</p>
+      <h4>Key Reflection Questions:</h4>
+      <ul>
+        <li>Which strengths do you rely on the most?</li>
+        <li>Could overusing that strength cause challenges?</li>
+        <li>Which strengths are underdeveloped, and why?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div style="margin-bottom:12px">
+    <div class="module-header" onclick="toggleModule('m3')">
+      <div class="module-num m3">3</div>
+      <div class="module-title-wrap">
+        <div class="module-tag">Module Three</div>
+        <div class="module-name">Interpersonal Skills &amp; Problem Solving</div>
+      </div>
+      <div class="module-chevron" id="chev-m3">▾</div>
+    </div>
+    <div class="module-body" id="body-m3">
+      <h3>Interpersonal Skills of Leaders</h3>
+      <p>The need for human-centric leadership has increased sharply. Interpersonal skills are vital for leaders to build trust, motivate teams, and navigate organizational change. Key competencies include <span class="highlight">empathy, emotional intelligence, problem solving, and active listening</span>.</p>
+      <h4>Key Reasons Interpersonal Skills are Critical:</h4>
+      <ul>
+        <li><strong>Building Trust &amp; Relationships:</strong> Creates a safe environment, mutual respect, crucial for team cohesion</li>
+        <li><strong>Enhanced Communication:</strong> 50.66% of surveyed leaders cite communication as their top skill. Verbal and nonverbal communication ensures clarity and constructive feedback</li>
+        <li><strong>Motivating Employees:</strong> Empathy and genuine care increases engagement and resilience</li>
+        <li><strong>Effective Conflict Management:</strong> Address disagreements with objectivity and empathy; turn conflicts into positive outcomes</li>
+        <li><strong>Navigating Change &amp; Uncertainty:</strong> High EQ provides stability and confidence during stress/change</li>
+        <li><strong>Fostering Collaboration:</strong> Bridge connections between diverse team members for better teamwork</li>
+      </ul>
+      <p>The <strong>5 Key Skill Areas</strong> of Leaders: <span class="tag tag-blue">Executive Presence</span><span class="tag tag-purple">Problem Solving &amp; DM</span><span class="tag tag-green">Building Teams &amp; Motivation</span><span class="tag tag-amber">EQ</span><span class="tag tag-red">Agility &amp; Resilience</span></p>
+
+      <h3>Executive Presence</h3>
+      <p>Executive Presence is a dynamic blend of <span class="highlight">confidence, composure, credibility, and authenticity</span> that allows leaders to command respect, inspire trust, and influence others — particularly in high-stakes situations.</p>
+      <h4>Self-Confidence:</h4>
+      <p>Simply believing in oneself. An individual's trust in their own abilities, capacities, and judgments; belief they can successfully face day-to-day challenges and demands.</p>
+      <table class="styled-table">
+        <tr><th>High Self-Confidence</th><th>Low Self-Confidence</th></tr>
+        <tr><td>Do what you believe to be right, even if criticized</td><td>Govern behavior based on what others think</td></tr>
+        <tr><td>Take risks and go the extra mile</td><td>Stay in comfort zone, fear failure, avoid risk</td></tr>
+        <tr><td>Admit mistakes and learn from them</td><td>Talk about talents constantly to everyone</td></tr>
+        <tr><td>Speak only within your area of expertise</td><td>Cover up mistakes</td></tr>
+        <tr><td>Accept compliments gracefully</td><td>Dismiss compliments ("anyone could have done it")</td></tr>
+      </table>
+      <h4>How to Build Confidence:</h4>
+      <p><span class="tag tag-blue">Strengths Inventory</span><span class="tag tag-purple">Evidence List</span><span class="tag tag-green">Recall Confidence Situations</span><span class="tag tag-amber">Micro Challenges (1 daily)</span><span class="tag tag-red">Positive Visualization</span><span class="tag tag-blue">Teach Something</span><span class="tag tag-purple">Document Success</span></p>
+
+      <h3>Credibility &amp; Accountability</h3>
+      <p><span class="highlight">Credibility</span> is the quality of being trusted and believed. <span class="highlight">Accountability</span> is the obligation to take responsibility for actions and results. Together, they form the foundation of professional trust, ethical leadership, and organizational effectiveness.</p>
+      <div class="important-note"><strong>The 6 A's of Accountability:</strong> Accept → Admit → Apologize → Act → Amend → Attend</div>
+      <h4>Key Connections:</h4>
+      <ul>
+        <li><strong>Trust &amp; Reliability:</strong> Accountability means owning outcomes (both successes AND failures)</li>
+        <li><strong>Consistency is Key:</strong> Accountability loses credibility when consequences are inconsistent, delayed, or selective</li>
+        <li><strong>Transparency:</strong> Openly sharing progress and admitting mistakes strengthens reputation</li>
+        <li><strong>Cultural Impact:</strong> Encourages a culture of responsibility and trust throughout the workplace</li>
+      </ul>
+      <h4>REMEMBER — The 4 Pillars:</h4>
+      <p><span class="tag tag-blue">Be responsible for results</span><span class="tag tag-purple">Do what you say</span><span class="tag tag-green">No blame</span><span class="tag tag-red">No excuses</span></p>
+
+      <h3>Problem Solving</h3>
+      <p><strong>What is a Problem?</strong> A gap between the current situation and the desired situation.</p>
+      <div class="two-col">
+        <div class="important-note"><strong>Vague Problems (avoid):</strong> "Client is unhappy," "Team is demotivated," "Sales are down"</div>
+        <div class="important-note"><strong>Well-Defined Problems (use):</strong> "Monthly sales dropped 25% in last 2 months after price increase," "60% of users stopped using the app within 7 days"</div>
+      </div>
+      <p><strong>Problem</strong> = the ROOT CAUSE. <strong>Symptom</strong> = what you see on the surface. Leaders must go below the symptom to find the root cause.</p>
+
+      <h4>5-Step Problem Solving Process:</h4>
+      <ul>
+        <li><strong>1. Define the Problem:</strong> Identify the root cause, not just symptoms</li>
+        <li><strong>2. Generate Solutions:</strong> Brainstorm multiple solutions without judgment</li>
+        <li><strong>3. Evaluate Alternatives:</strong> Weigh pros/cons and pick the best solution</li>
+        <li><strong>4. Implement the Solution:</strong> Put the chosen plan into action</li>
+        <li><strong>5. Evaluate/Monitor Outcomes:</strong> Assess whether it solved the problem, refine as needed</li>
+      </ul>
+
+      <h4>Identifying Root Cause — The 5 Whys:</h4>
+      <p>Ask "Why?" five times in succession to drill down from symptoms to root causes. Example: Freelancer missing deadlines → tasks take longer → underestimates time → requirements unclear → rushes into work → <strong>Root Cause: Fear of losing clients leads to skipping proper scoping.</strong></p>
+
+      <h4>Fishbone Diagram (Ishikawa):</h4>
+      <p>A visual tool that maps multiple potential causes branching into a central effect. Helps teams see ALL contributing factors (across categories like People, Process, Equipment, Environment) to identify the root cause systematically.</p>
+
+      <h3>Decision Making</h3>
+      <p>A decision is the act of choosing between two or more options to move toward a desired outcome.</p>
+      <div class="important-note"><strong>Remember:</strong> There are no PERFECT decisions — only CONSEQUENCES. Focus on making the best decision with available information and being accountable for the result.</div>
+
+      <h4>Evaluation Criteria for Alternatives:</h4>
+      <p><span class="tag tag-blue">Feasibility</span><span class="tag tag-purple">Cost / ROI</span><span class="tag tag-green">Risk</span><span class="tag tag-amber">Impact</span><span class="tag tag-red">Time</span></p>
+
+      <h4>Decision Making Frameworks:</h4>
+      <ul>
+        <li><strong>Pros &amp; Cons List:</strong> Simple, visual comparison</li>
+        <li><strong>Eisenhower Matrix:</strong> Sort by urgency and importance</li>
+        <li><strong>Circle of Influence:</strong> Focus on what you can control</li>
+        <li><strong>10-10-10 Rule:</strong> How will I feel in 10 min, 10 months, 10 years? (good for emotional decisions)</li>
+      </ul>
+
+      <h4>Actionable Ways to Build Accountability &amp; Credibility:</h4>
+      <ul>
+        <li>Take Ownership — personal responsibility, no deflecting</li>
+        <li>Set Clear Expectations — define goals and deadlines</li>
+        <li>Follow Through — actions align with promises</li>
+        <li>Admit Mistakes — professional integrity and desire to improve</li>
+        <li>Seek Feedback — actively ask for input</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- MASTER CONCEPTS SECTION                      -->
+<!-- ════════════════════════════════════════════ -->
+<section id="concepts" style="max-width:900px">
+  <div class="section-label">Cross-Module Review</div>
+  <h2 class="section-title">Master Concept Review</h2>
+  <p class="section-desc">How all three modules connect — the big picture themes, similarities, and exam focus areas.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon">🔗</div>
+      <h4>Emotional Intelligence Runs Through Everything</h4>
+      <p>EQ appears in Module 1 (Key Skills), Module 2 (Goleman's styles are EQ-based), and Module 3 (interpersonal skills, executive presence). It's the backbone of modern leadership.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🎭</div>
+      <h4>Adaptability = Core Leadership Principle</h4>
+      <p>Both the Situational Model (match style to readiness) and Goleman's 6 styles share the message: great leaders are flexible and context-aware, not rigid.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🌱</div>
+      <h4>Growth Mindset Ties to Problem Solving</h4>
+      <p>Module 1's growth mindset (embrace challenges, learn from failure) directly informs Module 3's problem-solving approach (identify root causes, evaluate alternatives, monitor outcomes).</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🏗️</div>
+      <h4>Trust is the Foundation</h4>
+      <p>Leading without authority (M1), building credibility &amp; accountability (M3), and Affiliative leadership (M2) all center on building trust as the fundamental leadership currency.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🎯</div>
+      <h4>Leadership ≠ Management</h4>
+      <p>M1 distinguishes leadership (vision, influence) from management (execution, control). This theme recurs: all leadership styles in M2 go beyond mere "managing work" to inspiring and developing people.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">📊</div>
+      <h4>People-Centered vs. Task-Centered</h4>
+      <p>Situational Leadership uses this axis (task behavior vs. relationship behavior). Goleman's styles range from task-heavy (Coercive, Pacesetting) to people-heavy (Affiliative, Coaching).</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🔍</div>
+      <h4>Self-Awareness is Non-Negotiable</h4>
+      <p>Personal SWOT (M2), self-confidence (M3), and self-leadership (M1) all require deep self-awareness — knowing your strengths, blind spots, and triggers.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">⚡</div>
+      <h4>High-Probability Exam Focus Areas</h4>
+      <p>D1–D4 matching to S1–S4, Goleman's 6 key phrases, 5 Whys/root cause, 6 A's of Accountability, Growth vs. Fixed mindset table, Leadership vs. Management differences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- GLOSSARY SECTION                             -->
+<!-- ════════════════════════════════════════════ -->
+<section id="glossary" style="max-width:960px">
+  <div class="section-label">Key Terminology</div>
+  <h2 class="section-title">Important Terms</h2>
+  <p class="section-desc">Glossary of all major terms across the three modules.</p>
+
+  <div class="glossary-grid">
+    <div class="gloss-card"><div class="gloss-term">Leadership</div><div class="gloss-def">The ability to influence, inspire, and guide others toward achieving a common goal without necessarily relying on formal authority.</div><div class="gloss-simple">💡 Empowering others to reach a shared goal</div></div>
+    <div class="gloss-card"><div class="gloss-term">Self-Leadership</div><div class="gloss-def">The practice of influencing yourself through goal-setting, self-talk, and self-discipline to manage your thoughts, feelings, and actions for better performance.</div><div class="gloss-simple">💡 Leading yourself before leading others</div></div>
+    <div class="gloss-card"><div class="gloss-term">Growth Mindset</div><div class="gloss-def">The belief that abilities and intelligence can be developed through dedication, hard work, learning, and feedback.</div><div class="gloss-simple">💡 "I can't do this YET" — potential is developed</div></div>
+    <div class="gloss-card"><div class="gloss-term">Fixed Mindset</div><div class="gloss-def">The belief that abilities are static — you either have talent or you don't. Avoids challenges to protect self-image.</div><div class="gloss-simple">💡 "You're either born with it or not"</div></div>
+    <div class="gloss-card"><div class="gloss-term">Situational Leadership</div><div class="gloss-def">A model (Hersey &amp; Blanchard) where leaders adjust their style (Directing, Coaching, Supporting, Delegating) based on the follower's competence and commitment level.</div><div class="gloss-simple">💡 Match your style to where your person is</div></div>
+    <div class="gloss-card"><div class="gloss-term">Performance Readiness</div><div class="gloss-def">A follower's level of competence (skill/knowledge) combined with their commitment (motivation/confidence) to perform a specific task.</div><div class="gloss-simple">💡 Ability + Willingness = Readiness</div></div>
+    <div class="gloss-card"><div class="gloss-term">D1 (Enthusiastic Beginner)</div><div class="gloss-def">Low competence, high commitment — new to the task but enthusiastic. Needs Directing (S1).</div><div class="gloss-simple">💡 "I'm eager but don't know how yet"</div></div>
+    <div class="gloss-card"><div class="gloss-term">D4 (Self-Reliant Achiever)</div><div class="gloss-def">High competence, high commitment — experienced and motivated. Needs Delegating (S4).</div><div class="gloss-simple">💡 Expert who works independently</div></div>
+    <div class="gloss-card"><div class="gloss-term">Coercive Leadership</div><div class="gloss-def">Demands immediate compliance ("Do what I tell you"). Best in crisis. Relies on self-control and initiative. Easily misused.</div><div class="gloss-simple">💡 Emergency/crisis mode — use sparingly</div></div>
+    <div class="gloss-card"><div class="gloss-term">Authoritative/Visionary Leadership</div><div class="gloss-def">Mobilizes people toward a vision ("Come with me"). Best when new direction is needed. Uses self-confidence, empathy, change catalysis.</div><div class="gloss-simple">💡 "Here's where we're going — follow me"</div></div>
+    <div class="gloss-card"><div class="gloss-term">Affiliative Leadership</div><div class="gloss-def">Creates emotional bonds and harmony ("People come first"). Best for healing rifts or motivating through stress. Relies on empathy.</div><div class="gloss-simple">💡 Prioritize relationships and morale</div></div>
+    <div class="gloss-card"><div class="gloss-term">Democratic Leadership</div><div class="gloss-def">Builds consensus through participation ("What do you think?"). Effective with capable, knowledgeable team members who need buy-in.</div><div class="gloss-simple">💡 Everyone has a voice in decisions</div></div>
+    <div class="gloss-card"><div class="gloss-term">Pacesetting Leadership</div><div class="gloss-def">Sets high performance standards ("Do as I do, now"). Best for already-skilled, motivated teams needing fast results.</div><div class="gloss-simple">💡 Lead by example with high standards</div></div>
+    <div class="gloss-card"><div class="gloss-term">Coaching Leadership</div><div class="gloss-def">Develops people's long-term capabilities ("Try this"). Best for employees who want to grow; trades short-term performance for long-term development.</div><div class="gloss-simple">💡 Invest in people's future potential</div></div>
+    <div class="gloss-card"><div class="gloss-term">Executive Presence</div><div class="gloss-def">A dynamic blend of confidence, composure, credibility, and authenticity allowing leaders to command respect and influence others in high-stakes situations.</div><div class="gloss-simple">💡 How you show up in critical moments</div></div>
+    <div class="gloss-card"><div class="gloss-term">Credibility</div><div class="gloss-def">The quality of being trusted and believed, built through consistent, transparent, accountable behavior over time.</div><div class="gloss-simple">💡 Your reputation for being reliable and honest</div></div>
+    <div class="gloss-card"><div class="gloss-term">Accountability</div><div class="gloss-def">The obligation to take responsibility for one's actions and results — both successes and failures — without blame or excuses.</div><div class="gloss-simple">💡 Own your outcomes completely</div></div>
+    <div class="gloss-card"><div class="gloss-term">6 A's of Accountability</div><div class="gloss-def">Framework for restoring credibility: Accept, Admit, Apologize, Act, Amend, Attend.</div><div class="gloss-simple">💡 The path to rebuild trust after a failure</div></div>
+    <div class="gloss-card"><div class="gloss-term">Root Cause</div><div class="gloss-def">The fundamental, underlying cause of a problem — not the visible symptom. Requires analysis and questioning (e.g., 5 Whys) to uncover.</div><div class="gloss-simple">💡 The real "why" beneath the surface issue</div></div>
+    <div class="gloss-card"><div class="gloss-term">5 Whys</div><div class="gloss-def">A root cause analysis technique where you ask "Why?" five times in succession to trace a problem back to its fundamental cause.</div><div class="gloss-simple">💡 Keep asking "why?" until you reach the root</div></div>
+    <div class="gloss-card"><div class="gloss-term">Fishbone Diagram</div><div class="gloss-def">A visual cause-and-effect diagram (Ishikawa) that shows multiple contributing causes branching into a single effect, helping identify root causes systematically.</div><div class="gloss-simple">💡 A map of ALL the reasons a problem exists</div></div>
+    <div class="gloss-card"><div class="gloss-term">SWOT Analysis</div><div class="gloss-def">A self-assessment framework evaluating Strengths, Weaknesses, Opportunities, and Threats to improve personal and professional development.</div><div class="gloss-simple">💡 Know yourself to lead better</div></div>
+    <div class="gloss-card"><div class="gloss-term">Emotional Intelligence (EQ/EI)</div><div class="gloss-def">The ability to recognize, understand, manage, and effectively use your own emotions and those of others. Includes self-awareness, self-regulation, empathy, and social skills.</div><div class="gloss-simple">💡 Smart about feelings — yours and others'</div></div>
+    <div class="gloss-card"><div class="gloss-term">Leading Without Authority</div><div class="gloss-def">Influencing others and driving positive change without holding a formal title or position power. Relies on relationships, credibility, communication, and initiative.</div><div class="gloss-simple">💡 Impact, not hierarchy</div></div>
+    <div class="gloss-card"><div class="gloss-term">10-10-10 Rule</div><div class="gloss-def">A decision-making framework that asks: How will I feel about this in 10 minutes? 10 months? 10 years? Particularly useful for emotional decisions.</div><div class="gloss-simple">💡 Think short, medium, and long-term impact</div></div>
+    <div class="gloss-card"><div class="gloss-term">Blind Spots</div><div class="gloss-def">Leadership weaknesses or overused strengths that a leader is unaware of, often revealed through feedback and personal SWOT analysis.</div><div class="gloss-simple">💡 What you don't know about yourself that affects others</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- QUIZ SECTION                                 -->
+<!-- ════════════════════════════════════════════ -->
+<section id="quiz-wrap" style="max-width:900px; padding:70px 24px">
+  <div class="section-label">Exam Simulator</div>
+  <h2 class="section-title">Interactive Quiz</h2>
+  <p class="section-desc">40 high-quality questions across all three modules. Mixed difficulty with full explanations.</p>
+
+  <div id="quiz-section">
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <div class="quiz-header">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:10px;">Ready for the Challenge?</h3>
+        <p style="color:var(--text2);margin-bottom:28px;">40 questions · Timed · Full explanations · Score tracking</p>
+      </div>
+      <div class="quiz-meta">
+        <div class="quiz-meta-item">📝 <span>40</span> Questions</div>
+        <div class="quiz-meta-item">⏱ <span>45</span> Minutes</div>
+        <div class="quiz-meta-item">🎯 Pass Score: <span>60%</span></div>
+        <div class="quiz-meta-item">📚 <span>3</span> Modules</div>
+      </div>
+      <div style="text-align:center">
+        <button class="btn-primary" onclick="startQuiz()" style="font-size:1rem;padding:16px 40px;">▶ Begin Exam</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div id="timer-display">45:00</div>
+        <div class="live-score" id="live-score">Score: 0 / 0</div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+      <div id="q-navigator"></div>
+      <div id="question-card">
+        <div class="q-meta">
+          <span class="q-badge" id="q-diff"></span>
+          <span class="q-module" id="q-module"></span>
+          <span class="q-num" id="q-num"></span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div class="q-options" id="q-opts"></div>
+      </div>
+      <div id="explanation">
+        <div class="exp-title">✅ Explanation</div>
+        <div class="exp-text" id="exp-text"></div>
+      </div>
+      <div class="quiz-controls">
+        <button class="quiz-btn btn-prev" id="btn-prev" onclick="prevQ()">← Previous</button>
+        <button class="quiz-btn btn-next" id="btn-next" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen">
+      <div class="result-circle">
+        <div class="result-pct" id="res-pct">0%</div>
+        <div class="result-lbl">SCORE</div>
+      </div>
+      <div class="result-grade" id="res-grade"></div>
+      <div class="result-msg" id="res-msg"></div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="num" id="res-correct" style="color:var(--accent3)">0</div><div class="lbl">Correct</div></div>
+        <div class="result-stat"><div class="num" id="res-wrong" style="color:var(--accent5)">0</div><div class="lbl">Wrong</div></div>
+        <div class="result-stat"><div class="num" id="res-skip" style="color:var(--accent4)">0</div><div class="lbl">Skipped</div></div>
+        <div class="result-stat"><div class="num" id="res-time" style="color:var(--accent1)">0m</div><div class="lbl">Time Used</div></div>
+      </div>
+      <button id="retry-btn" onclick="retryQuiz()">🔄 Try Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- FINAL REVIEW SECTION                         -->
+<!-- ════════════════════════════════════════════ -->
+<section id="review" style="max-width:900px">
+  <div class="section-label">Pre-Exam Review</div>
+  <h2 class="section-title">Final Review &amp; Exam Tips</h2>
+  <p class="section-desc">Must-memorize concepts, common mistakes, and last-minute tips to maximize your score.</p>
+
+  <div class="tip-grid" style="margin-bottom:36px">
+    <div class="tip-card">
+      <h4>⚠️ Common Student Mistakes</h4>
+      <ul>
+        <li>Confusing D2 (COACHING) with D3 (SUPPORTING) — D2 needs high task + high support</li>
+        <li>Mixing up "Commanding" and "Coercive" — they're the SAME style in Goleman</li>
+        <li>Forgetting Democratic style is NOT for inexperienced/uninformed people</li>
+        <li>Confusing symptom with root cause in problem-solving questions</li>
+        <li>Missing that Pacesetting should only be used with ALREADY motivated, skilled teams</li>
+        <li>Forgetting self-leadership precedes leading others</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>🎯 Last-Minute Exam Tips</h4>
+      <ul>
+        <li>For Situational Leadership: match D-level to S-level (D1→S1, D2→S2, D3→S3, D4→S4)</li>
+        <li>For Goleman: remember each style's KEY PHRASE — that's how they test it</li>
+        <li>Problem = Root Cause; Symptom = Surface sign</li>
+        <li>6 A's: Accept-Admit-Apologize-Act-Amend-Attend (in order!)</li>
+        <li>Growth Mindset = "Not Yet" language and learning from failure</li>
+        <li>Leadership inspires/influences; Management executes/controls</li>
+        <li>Executive Presence = Confidence + Composure + Credibility + Authenticity</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>🧠 Must-Memorize Facts</h4>
+      <ul>
+        <li>Situational Leadership created by: <strong>Hersey &amp; Blanchard</strong></li>
+        <li>6 Styles created by: <strong>Daniel Goleman</strong></li>
+        <li>Number of situational styles: <strong>4 (S1–S4)</strong></li>
+        <li>Goleman's styles: <strong>6</strong></li>
+        <li>Steps in problem solving: <strong>5</strong></li>
+        <li>A's of Accountability: <strong>6</strong></li>
+        <li>Communication was top skill for: <strong>50.66%</strong> of surveyed leaders</li>
+        <li>Pacesetting dev tool: <strong>Six Sigma &amp; Kaizen</strong></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>📌 Scenario Question Strategy</h4>
+      <ul>
+        <li>Identify: is the person NEW or EXPERIENCED?</li>
+        <li>Identify: are they MOTIVATED or UNMOTIVATED?</li>
+        <li>Match: use the D-level → S-level or Goleman style matrix</li>
+        <li>For crisis situations → Coercive/Commanding</li>
+        <li>For developing people → Coaching</li>
+        <li>For team conflict/morale → Affiliative</li>
+        <li>For decision with capable team → Democratic</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:18px;color:var(--text)">🏆 Predicted High-Priority Topics</h3>
+  <div class="priority-list">
+    <div class="prio-item"><div class="prio-text"><strong>D-Level to S-Level Matching</strong> — Core of Situational Leadership; scenario-based questions almost certain</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>Goleman's 6 Styles — Key Phrases &amp; When to Use</strong> — Match style to situation; definitions and best-use cases</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>Growth vs. Fixed Mindset Comparison</strong> — Table-based comparison questions on definition, behaviors, and responses to failure</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>Leadership vs. Management Distinction</strong> — Classic comparison; know all 5 differences</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>6 A's of Accountability</strong> — In-order recall; possible fill-in or scenario application</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>5-Step Problem Solving Process</strong> — Order matters; know the difference between defining problem vs. root cause</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>Executive Presence &amp; Self-Confidence Behaviors</strong> — High vs. Low confidence comparison table</div></div>
+    <div class="prio-item"><div class="prio-text"><strong>Leading Without Authority</strong> — What it means and how to do it; relevant for new graduate scenarios</div></div>
+  </div>
+
+  <div style="margin-top:36px;text-align:center">
+    <div style="background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(124,58,237,0.1));border:1px solid var(--border);border-radius:18px;padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:8px;">Good Luck on Your Exam! 🎓</div>
+      <p style="color:var(--text2);font-size:0.95rem;">You have studied the material thoroughly. Trust your preparation, read each question carefully, and apply the frameworks you've learned.</p>
+      <p style="color:var(--text3);font-size:0.82rem;margin-top:10px;">Interactive Study Guide designed by <strong style="color:var(--accent4)">BASSEM SALAH</strong> · Digilians Leadership Skills Program</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// THEME TOGGLE
+// ═══════════════════════════════════════════════════════
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const btn=document.getElementById('themeBtn');
+  btn.textContent=document.body.classList.contains('light')?'🌙 Dark':'☀ Light';
+}
+
+// ═══════════════════════════════════════════════════════
+// MODULE COLLAPSE
+// ═══════════════════════════════════════════════════════
+function toggleModule(id){
+  const body=document.getElementById('body-'+id);
+  const chev=document.getElementById('chev-'+id);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════
+// QUESTIONS DATABASE
+// ═══════════════════════════════════════════════════════
+const questions = [
+  // ── MODULE 1 (Q1–14) ──
+  {
+    m:"Module 1",diff:"easy",
+    q:"According to the course, what is the correct definition of leadership?",
+    opts:["The ability to hold authority and give orders","The ability to influence, inspire, and guide others toward achieving a common goal","The process of managing tasks and controlling employees","The skill of creating organizational structures and rules"],
+    ans:0,
+    exp:"Leadership is defined as 'the ability to influence, inspire, and guide others toward achieving a common goal.' It is not about authority, orders, or control — those describe management. The key words are influence, inspire, and guide."
+  },
+  {
+    m:"Module 1",diff:"easy",
+    q:"Which of the following is TRUE about leadership according to Module 1?",
+    opts:["Leadership always requires a formal title","Leadership is the same as management","Leadership occurs at all levels — you don't need a title to be a leader","Leadership is only relevant for senior executives"],
+    ans:2,
+    exp:"The module explicitly states 'Leadership occurs at all levels — you don't need a title to be a leader.' This is a core principle of modern leadership: it's about impact and influence, not position."
+  },
+  {
+    m:"Module 1",diff:"easy",
+    q:"Self-leadership is best described as:",
+    opts:["Leading a team of self-motivated individuals","The practice of influencing yourself to achieve goals using strategies like goal-setting, self-talk, and self-discipline","Delegating all tasks to yourself without involving a team","Leading without ever receiving feedback from others"],
+    ans:1,
+    exp:"Self-leadership is specifically defined as 'the practice of influencing yourself to achieve goals, using strategies like goal-setting, self-talk, and self-discipline to manage your thoughts, feelings, and actions.' It forms the basis for leading others."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"Management 'focuses on execution' while leadership 'focuses on ___.'",
+    opts:["Profit","Vision","Compliance","Rules"],
+    ans:1,
+    exp:"The Leadership vs. Management table clearly shows: Leadership focuses on VISION while Management focuses on EXECUTION. This is the fundamental distinction — leaders see where to go, managers ensure people get there efficiently."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"A new graduate without a management title wants to demonstrate leadership. Which approach is MOST aligned with 'Leading Without Authority'?",
+    opts:["Wait until promoted to team lead before taking any leadership actions","Focus on completing only assigned tasks quickly","Volunteer for new projects, build relationships, and take ownership of tasks","Criticize others' approaches to show superior thinking"],
+    ans:2,
+    exp:"Leading Without Authority means influencing others through relationships, credibility, communication, and initiative — not position power. Volunteering, building relationships, and taking ownership are all ways to demonstrate leadership without a formal title."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"Which of the following behaviors demonstrates a HIGH self-confidence leader?",
+    opts:["Governing behavior based on what other people think","Staying in the comfort zone to avoid failure","Admitting mistakes and learning from them","Covering up errors so no one knows about them"],
+    ans:2,
+    exp:"High self-confidence includes admitting mistakes and learning from them — this shows authenticity and growth orientation. The other options are all LOW self-confidence behaviors: letting others dictate behavior, avoiding risks, and hiding mistakes."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"A Growth Mindset leader views challenges as:",
+    opts:["Threats to their reputation","Signs of inadequate talent","Opportunities to learn and grow","Reasons to avoid taking risks"],
+    ans:2,
+    exp:"The Growth Mindset definition states: embraces challenges as 'opportunities to grow.' A Fixed Mindset avoids challenges out of fear of failure. This is one of the most tested distinctions in the module."
+  },
+  {
+    m:"Module 1",diff:"hard",
+    q:"Ronaldo Mouchawar (Souq.com) is used as an example of growth mindset leadership because he:",
+    opts:["Had significant funding and resources from the start","Quit when facing challenges and pivoted to a different industry","Adapted to regional limitations by introducing cash-on-delivery and learning from market behavior, eventually selling to Amazon","Relied on his team's advice without contributing his own ideas"],
+    ans:2,
+    exp:"Mouchawar faced poor logistics, limited payment options, and low trust. Instead of giving up (fixed mindset), he adapted (introduced cash-on-delivery), learned from the market, and scaled the company. This illustrates growth mindset: innovate, persist, turn problems into learning."
+  },
+  {
+    m:"Module 1",diff:"hard",
+    q:"A team manager refuses to delegate complex tasks because they believe only they can do them correctly. When a junior employee makes a mistake, they conclude the employee 'isn't cut out for leadership.' This is an example of:",
+    opts:["Pacesetting leadership done correctly","Fixed Mindset leadership","Growth Mindset in action","Effective quality control"],
+    ans:1,
+    exp:"This is the Fixed Mindset Leadership Example from the module. The manager believes abilities are static ('not cut out for leadership'), avoids delegation (avoiding risk), and doesn't invest in team potential. Result: team stops taking initiative, morale drops, innovation slows."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"Which of these is NOT listed as a personal trait of leaders in Module 1?",
+    opts:["Integrity","Resilience","Perfectionism","Accountability"],
+    ans:2,
+    exp:"The personal traits listed are: Self-Awareness, Integrity, Accountability, Courage, Assertiveness, Positive Outlook & Passion, Resilience, Commitment to Continuous Learning, and Decisiveness. Perfectionism is NOT listed — in fact, it can be a leadership liability."
+  },
+  {
+    m:"Module 1",diff:"hard",
+    q:"According to the WEF Future of Jobs Report 2025, which two skills TOP the list for 2030?",
+    opts:["Cybersecurity and AI & Big Data","Leadership and Talent Management","Analytical Thinking and Creative Thinking","Resilience and Flexibility"],
+    ans:2,
+    exp:"The WEF report specifically states 'analytical thinking and creativity topping the list.' While tech skills (AI, cybersecurity) are in high demand, analytical thinking and creative thinking (uniquely human skills) top the 2030 skills list."
+  },
+  {
+    m:"Module 1",diff:"easy",
+    q:"True or False: Modern leadership still primarily uses a top-down management approach.",
+    opts:["True — hierarchy is the most effective structure","False — modern leadership moves beyond top-down to a more networked and adaptive style","True — technology has reinforced traditional management","False — modern leadership eliminates all structure and hierarchy"],
+    ans:1,
+    exp:"The module explicitly states modern leadership involves 'moving beyond traditional top-down management to a more networked and adaptive style.' Modern leadership is human-centered, emphasizing empathy, collaboration, and shared purpose."
+  },
+  {
+    m:"Module 1",diff:"medium",
+    q:"When building confidence, 'micro challenges' refers to:",
+    opts:["Taking on one small, uncomfortable action every day","Setting major long-term career goals","Practicing leadership theory in classroom settings","Writing down your daily to-do list"],
+    ans:0,
+    exp:"Micro challenges are specifically described as 'uncomfortable actions; one daily.' The idea is that small, daily acts that push your comfort zone build confidence incrementally over time."
+  },
+  {
+    m:"Module 1",diff:"hard",
+    q:"Leadership 'works through influence' while management 'works through ___.'",
+    opts:["Inspiration","Vision","Authority","Empathy"],
+    ans:2,
+    exp:"The Leadership vs. Management comparison table shows: Leadership works through INFLUENCE, Management works through AUTHORITY. This reflects the core difference: leaders earn following through trust and inspiration, managers direct through position power."
+  },
+
+  // ── MODULE 2 (Q15–27) ──
+  {
+    m:"Module 2",diff:"easy",
+    q:"The Situational Leadership Model was developed by:",
+    opts:["Daniel Goleman and Peter Drucker","Paul Hersey and Ken Blanchard","Stephen Covey and John Kotter","Abraham Maslow and Frederick Herzberg"],
+    ans:1,
+    exp:"The Situational Leadership Model was developed by Paul Hersey and Ken Blanchard. Daniel Goleman separately developed the 6 Leadership Styles based on emotional intelligence. These are two different models covered in Module 2."
+  },
+  {
+    m:"Module 2",diff:"easy",
+    q:"In the Situational Leadership Model, D1 describes a follower who has:",
+    opts:["High competence and high commitment","High competence and variable commitment","Low competence and high commitment","Some competence and low commitment"],
+    ans:2,
+    exp:"D1 = Low competence, HIGH commitment. This is typically a new, enthusiastic beginner — excited and motivated but lacking the skills. The matching leadership style is S1 (Directing/Telling): high task focus, low support."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"An employee has strong technical skills but seems unsure of themselves and inconsistently motivated. Which development level best describes them?",
+    opts:["D1","D2","D3","D4"],
+    ans:2,
+    exp:"D3 = High competence, VARIABLE commitment. This describes someone skilled but whose motivation fluctuates. They might have self-doubt despite ability. The matching style is S3 (Supporting/Participating): low task focus, high support."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"When using the Supporting (S3) leadership style, the leader:",
+    opts:["Gives detailed instructions and closely supervises","Both explains decisions AND provides high emotional support","Shares decision-making and allows workers to have input","Completely hands off responsibility to the employee"],
+    ans:2,
+    exp:"S3 (Supporting/Participating) = Low task, HIGH support. The leader shares decision-making and gives workers input. This is for D3 employees (high competence, variable commitment) who don't need task instruction but benefit from support and encouragement."
+  },
+  {
+    m:"Module 2",diff:"easy",
+    q:"Which of Goleman's 6 Leadership Styles has the key phrase 'Do as I do, now'?",
+    opts:["Coercive","Authoritative","Democratic","Pacesetting"],
+    ans:3,
+    exp:"Pacesetting = 'Do as I do, now.' This style sets high performance standards and leads by example. The key phrases for all 6: Coercive='Do what I tell you', Authoritative='Come with me', Affiliative='People come first', Democratic='What do you think?', Pacesetting='Do as I do', Coaching='Try this'."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"The Affiliative leadership style is BEST used when:",
+    opts:["You need to turn around a failing business quickly","There is team tension or conflict, or when trust has been broken","You need highly motivated skilled people to produce fast results","An employee needs to develop long-term skills"],
+    ans:1,
+    exp:"Affiliative = 'People come first.' Best used 'whenever there is team tension or conflict, when trust has been broken, or if the team needs to be motivated through a stressful time.' It focuses on building emotional bonds and healing rifts."
+  },
+  {
+    m:"Module 2",diff:"hard",
+    q:"Which leadership style should be AVOIDED when working with a team that is more experienced than the leader?",
+    opts:["Coaching","Democratic","Affiliative","Visionary/Authoritative"],
+    ans:3,
+    exp:"The module states: 'Visionary leadership is less likely to be effective when you're working with a team more experienced than you are — here, Democratic leadership is more likely to be effective.' Using Visionary style with more experienced people can appear overbearing or arrogant."
+  },
+  {
+    m:"Module 2",diff:"hard",
+    q:"The Coaching leadership style can FAIL when used with:",
+    opts:["A long-term employee wanting to develop new skills","An employee who is not making an effort or who needs a lot of direction and feedback","A team member feeling adrift in the organization","An employee who shows potential but needs guidance"],
+    ans:1,
+    exp:"The module explicitly states: 'Coaching can fail when it's used with an employee who is not making an effort, or who needs a lot of direction and feedback — here, Pacesetting or Coercive leadership may be more appropriate.' Coaching requires the employee's willingness to develop."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"A leader who 'gives lots of directives by telling people what to do, rarely seeks input, controls tightly through constant monitoring' is demonstrating which style?",
+    opts:["Pacesetting","Coaching","Commanding/Coercive","Democratic"],
+    ans:2,
+    exp:"These are the exact characteristics listed for the Commanding/Coercive style: gives directives, rarely seeks input, controls tightly through monitoring, relies on corrective feedback, motivates through consequences of failure."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"'No style is universally right or wrong — what matters is contextual awareness.' Great leaders assess all EXCEPT:",
+    opts:["The urgency of the task","The team's skill and motivation","The leader's personal preference","The organizational culture"],
+    ans:2,
+    exp:"The module's 'REMEMBER' section lists the factors great leaders assess: urgency of task, team's skill and motivation, organizational culture, and long-term vs short-term needs. Personal preference is NOT listed — leadership style must be matched to the situation, not the leader's comfort."
+  },
+  {
+    m:"Module 2",diff:"hard",
+    q:"In a personal SWOT analysis, 'overusing a strength' is a concept related to:",
+    opts:["Seizing opportunities","Leveraging strengths","Understanding blind spots","Mitigating threats"],
+    ans:2,
+    exp:"The module asks: 'Could overusing that strength cause challenges?' This is about blind spots — when a strength becomes a liability. For example, a highly directive leader might have 'decisiveness' as a strength, but overusing it without listening can undermine team engagement."
+  },
+  {
+    m:"Module 2",diff:"medium",
+    q:"The Authoritative/Visionary leader's key emotional intelligence competencies are:",
+    opts:["Self-control and initiative","Empathy and communication","Self-confidence, empathy, and being a change catalyst","Collaboration and communication"],
+    ans:2,
+    exp:"From Goleman's table: Authoritative/Visionary style relies on Self-confidence, empathy, and the ability to be a change catalyst. This makes sense — to inspire people toward a vision, you need to believe in yourself (self-confidence), understand others (empathy), and be a catalyst for change."
+  },
+  {
+    m:"Module 2",diff:"easy",
+    q:"True or False: The Coercive leadership style should be used in everyday management to maintain high standards.",
+    opts:["True — strict directive management produces best results","False — Coercive style is very easily misused and should only be used when necessary","True — consistency requires a coercive approach","False — Coercive style is never appropriate in modern workplaces"],
+    ans:1,
+    exp:"The module explicitly warns: 'Be cautious when setting out to develop a Coercive leadership style. Remember, this style is very easily misused, and should only be used when necessary.' It is best reserved for crisis situations, fast-paced change, or problem employees."
+  },
+
+  // ── MODULE 3 (Q28–40) ──
+  {
+    m:"Module 3",diff:"easy",
+    q:"Executive Presence is described as a blend of which four qualities?",
+    opts:["Intelligence, Charisma, Authority, and Experience","Confidence, Composure, Credibility, and Authenticity","Empathy, Decisiveness, Resilience, and Vision","Communication, Integrity, Drive, and Courage"],
+    ans:1,
+    exp:"Executive Presence is defined as 'a dynamic blend of confidence, composure, credibility and authenticity that allows leaders to command respect, inspire trust, and influence others, particularly in high-stakes situations.' These four are specifically named."
+  },
+  {
+    m:"Module 3",diff:"easy",
+    q:"A problem is defined as:",
+    opts:["The visible signs of something going wrong","A gap between the current situation and the desired situation","Any negative outcome in the workplace","A conflict between team members"],
+    ans:1,
+    exp:"The module defines a problem as 'a gap between the current situation and the desired situation.' This is precise — it's not the symptoms (visible signs), it's the underlying gap between where you are and where you want to be."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"Which of the following is a WELL-DEFINED problem statement?",
+    opts:["The team is demotivated","Client is unhappy","Monthly sales dropped 25% in the last 2 months after price increase","My startup isn't growing"],
+    ans:2,
+    exp:"Well-defined problems are specific, measurable, and include context. 'Monthly sales dropped 25% in the last 2 months after price increase' is specific (25%, 2 months, after price increase). The others are vague — they don't specify what, by how much, when, or why."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"In the problem-solving process, what is the FIRST step?",
+    opts:["Generate Solutions","Implement the Solution","Define the Problem (identify root cause, not just symptoms)","Evaluate Alternatives"],
+    ans:2,
+    exp:"The 5-step process begins with: 1. Define the Problem (identify root cause rather than just symptoms). Starting with solutions before properly defining the problem leads to solving the wrong thing. Defining the problem correctly is the most critical step."
+  },
+  {
+    m:"Module 3",diff:"hard",
+    q:"Using the 5 Whys on the freelancer example: the ROOT CAUSE identified was:",
+    opts:["Tasks taking longer than planned","Clients becoming dissatisfied with missed deadlines","The freelancer lacks a structured project scoping process and prioritizes speed over clarity due to fear of losing clients","Project requirements not being fully clarified at the beginning"],
+    ans:2,
+    exp:"The module traces through 5 Whys and identifies the root cause as: 'The freelancer lacks a structured project scoping process and prioritizes speed over clarity due to fear of losing clients.' The other options are symptoms or intermediate causes, not the root cause."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"The 6 A's of Accountability in the correct order are:",
+    opts:["Apologize, Accept, Admit, Act, Attend, Amend","Accept, Admit, Apologize, Act, Amend, Attend","Admit, Accept, Act, Apologize, Attend, Amend","Act, Accept, Admit, Apologize, Amend, Attend"],
+    ans:1,
+    exp:"The 6 A's of Accountability are: Accept → Admit → Apologize → Act → Amend → Attend. This is a framework for restoring credibility. The order matters: first you Accept responsibility, then Admit what happened, then Apologize, then Act to fix it, then Amend your behavior, then Attend to follow-through."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"'Accountability loses credibility when consequences are ___.'",
+    opts:["Applied too quickly","Overly harsh or punitive","Inconsistent, delayed, or perceived as selective","Applied equally to all team members"],
+    ans:2,
+    exp:"The module states: 'Consistency is Key: Accountability loses credibility when consequences are inconsistent, delayed, or perceived as selective, particularly in leadership.' If accountability is applied selectively, it undermines trust and the leader's credibility."
+  },
+  {
+    m:"Module 3",diff:"hard",
+    q:"The '10-10-10 Rule' is a decision-making framework that asks how you will feel about a decision in 10 minutes, 10 months, and 10 years. It is specifically noted as good for:",
+    opts:["Technical and analytical decisions","Emotional decisions","Crisis situations requiring fast action","Long-term strategic planning"],
+    ans:1,
+    exp:"The module lists the 10-10-10 Rule with the specific note: '(good for emotional decisions).' When emotions are running high, projecting forward in time (10 min, 10 months, 10 years) helps gain perspective and separate immediate feelings from long-term consequences."
+  },
+  {
+    m:"Module 3",diff:"easy",
+    q:"The Fishbone Diagram (Ishikawa Diagram) is used to:",
+    opts:["Track project timelines and milestones","Visually map multiple causes branching into a single effect to identify root causes","Evaluate the financial costs of different solutions","Monitor team performance over time"],
+    ans:1,
+    exp:"The Fishbone Diagram (also called Ishikawa or cause-and-effect diagram) 'maps multiple potential causes branching into a central effect.' It's a visual tool to systematically identify all potential root causes of a problem before selecting solutions."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"Credibility is built through which key action?",
+    opts:["Speaking confidently even when uncertain","Consistently owning outcomes — both successes and failures","Delegating all responsibility to avoid mistakes","Keeping expectations vague to manage perceptions"],
+    ans:1,
+    exp:"The module explains: 'Trust and Reliability: Accountability means owning outcomes — both successes and failures — which builds reliability and, in turn, boosts credibility.' Taking ownership of both good and bad outcomes is the core of credibility-building."
+  },
+  {
+    m:"Module 3",diff:"hard",
+    q:"According to the module, when evaluating decision alternatives, which criteria assesses 'Can it be realistically achieved within constraints?'",
+    opts:["Impact","Risk","Feasibility","Cost"],
+    ans:2,
+    exp:"The module lists key evaluation criteria: Feasibility = 'Can it be realistically achieved within constraints?' Cost = total cost or ROI. Risk = potential negative consequences. Impact = how well it solves the problem. Time = how long implementation takes."
+  },
+  {
+    m:"Module 3",diff:"medium",
+    q:"Which of the following is a HIGH self-confidence behavior?",
+    opts:["Accepting a compliment by saying 'Oh, anyone could have done it'","Governing behavior based on what others think","Speaking only when the topic is within your area of expertise","Covering up mistakes to protect your reputation"],
+    ans:2,
+    exp:"Speaking only within your area of expertise is a HIGH self-confidence behavior — it shows you know your limits and respect accuracy over ego. The other options are LOW self-confidence behaviors: dismissing compliments, following others' opinions, and hiding mistakes."
+  },
+  {
+    m:"Module 3",diff:"hard",
+    q:"A senior executive analyzes a manager's behavior and notices: they admit shortcomings openly, actively seek feedback, follow through on commitments, and take personal responsibility when things go wrong. This leader has HIGH:",
+    opts:["Technical expertise","Emotional intelligence only","Credibility and accountability","Pacesetting tendencies"],
+    ans:2,
+    exp:"Admitting shortcomings (transparency → accountability), seeking feedback (improvement orientation), following through (reliability), and taking personal responsibility (no blame/excuses) are all hallmarks of HIGH credibility and accountability as defined in Module 3."
+  }
+];
+
+// ═══════════════════════════════════════════════════════
+// QUIZ STATE
+// ═══════════════════════════════════════════════════════
+let state = { cur:0, answers:[], answered:[], startTime:null, timerInt:null, totalTime:2700 };
+
+function startQuiz(){
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  state.cur=0;
+  state.answers=new Array(40).fill(-1);
+  state.answered=new Array(40).fill(false);
+  state.startTime=Date.now();
+  buildNavigator();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer(){
+  let remaining=state.totalTime;
+  state.timerInt=setInterval(()=>{
+    remaining--;
+    const m=Math.floor(remaining/60), s=remaining%60;
+    const el=document.getElementById('timer-display');
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(remaining<=120) el.classList.add('warning');
+    if(remaining<=0){ clearInterval(state.timerInt); showResults(); }
+  },1000);
+}
+
+function buildNavigator(){
+  const nav=document.getElementById('q-navigator');
+  nav.innerHTML='';
+  questions.forEach((_,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qnav-btn';
+    btn.textContent=i+1;
+    btn.onclick=()=>goTo(i);
+    nav.appendChild(btn);
+  });
+}
+
+function updateNavigator(){
+  const btns=document.querySelectorAll('.qnav-btn');
+  btns.forEach((b,i)=>{
+    b.className='qnav-btn';
+    if(i===state.cur) b.classList.add('current');
+    else if(state.answered[i]){
+      const q=questions[i];
+      b.classList.add(state.answers[i]===q.ans?'answered':'wrong');
+    }
+  });
+}
+
+function renderQuestion(i){
+  const q=questions[i];
+  document.getElementById('q-diff').textContent=q.diff.toUpperCase();
+  document.getElementById('q-diff').className='q-badge '+q.diff;
+  document.getElementById('q-module').textContent=q.m;
+  document.getElementById('q-num').textContent=`Q${i+1} / ${questions.length}`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('explanation').classList.remove('show');
+
+  const prog=((i+1)/questions.length)*100;
+  document.getElementById('prog-fill').style.width=prog+'%';
+  document.getElementById('progress-tracker').textContent=`${i+1} / ${questions.length}`;
+
+  const opts=document.getElementById('q-opts');
+  opts.innerHTML='';
+  const letters=['A','B','C','D'];
+  q.opts.forEach((o,j)=>{
+    const btn=document.createElement('button');
+    btn.className='q-opt';
+    btn.innerHTML=`<span class="opt-letter">${letters[j]}</span><span>${o}</span>`;
+    btn.onclick=()=>selectAnswer(j);
+    if(state.answered[i]){
+      btn.disabled=true;
+      if(j===q.ans) btn.classList.add('correct');
+      else if(j===state.answers[i]) btn.classList.add('wrong');
+    } else if(state.answers[i]===j){
+      btn.classList.add('selected');
+    }
+    opts.appendChild(btn);
+  });
+
+  if(state.answered[i]){
+    document.getElementById('exp-text').innerHTML=q.exp;
+    document.getElementById('explanation').classList.add('show');
+  }
+
+  document.getElementById('btn-prev').disabled=(i===0);
+  document.getElementById('btn-next').textContent=(i===questions.length-1)?'Finish ✓':'Next →';
+  updateNavigator();
+  updateScore();
+
+  // scroll question card into view
+  document.getElementById('question-card').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function selectAnswer(j){
+  if(state.answered[state.cur]) return;
+  state.answers[state.cur]=j;
+  state.answered[state.cur]=true;
+
+  const q=questions[state.cur];
+  const opts=document.querySelectorAll('.q-opt');
+  opts.forEach((b,k)=>{
+    b.disabled=true;
+    if(k===q.ans) b.classList.add('correct');
+    else if(k===j) b.classList.add('wrong');
+    b.classList.remove('selected');
+  });
+
+  document.getElementById('exp-text').innerHTML=q.exp;
+  document.getElementById('explanation').classList.add('show');
+  updateNavigator();
+  updateScore();
+  showToast(j===q.ans?getMotivation(true):getMotivation(false));
+}
+
+function getMotivation(correct){
+  const good=["Excellent! 🎯","Correct! Keep it up! 💪","Perfect! 🌟","Great work! ✅","Nailed it! 🎓"];
+  const bad=["Not quite — review the explanation 📖","Keep going, you'll get it! 💡","Take note of this one 📝","Almost — check the explanation 🔍","Review this concept carefully 📚"];
+  const arr=correct?good:bad;
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function updateScore(){
+  let correct=0, total=0;
+  state.answered.forEach((a,i)=>{ if(a){ total++; if(state.answers[i]===questions[i].ans) correct++; } });
+  document.getElementById('live-score').textContent=`Score: ${correct} / ${total}`;
+}
+
+function nextQ(){
+  if(state.cur===questions.length-1){ showResults(); return; }
+  state.cur++;
+  renderQuestion(state.cur);
+}
+
+function prevQ(){
+  if(state.cur===0) return;
+  state.cur--;
+  renderQuestion(state.cur);
+}
+
+function goTo(i){
+  state.cur=i;
+  renderQuestion(i);
+}
+
+function showResults(){
+  clearInterval(state.timerInt);
+  document.getElementById('quiz-screen').style.display='none';
+  const rs=document.getElementById('result-screen');
+  rs.style.display='block';
+
+  let correct=0, wrong=0, skip=0;
+  state.answered.forEach((a,i)=>{
+    if(!a){ skip++; }
+    else if(state.answers[i]===questions[i].ans) correct++;
+    else wrong++;
+  });
+
+  const pct=Math.round((correct/questions.length)*100);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=wrong;
+  document.getElementById('res-skip').textContent=skip;
+
+  const elapsed=Math.floor((Date.now()-state.startTime)/1000);
+  const em=Math.floor(elapsed/60), es=elapsed%60;
+  document.getElementById('res-time').textContent=`${em}m${String(es).padStart(2,'0')}s`;
+
+  let grade, msg, color;
+  if(pct>=90){grade='Excellent 🌟';msg='Outstanding performance! You have mastered the leadership content across all three modules.';color='var(--accent3)'}
+  else if(pct>=75){grade='Very Good 👍';msg='Great job! You have a strong understanding of the material. Review the questions you missed to achieve mastery.';color='var(--accent1)'}
+  else if(pct>=60){grade='Good ✅';msg='Passing score! You understand the core concepts. Focus on the areas where you made mistakes before the real exam.';color='var(--accent4)'}
+  else{grade='Needs Improvement 📖';msg="Keep studying! Review the lecture summaries and glossary, then try again. You've got this!";color='var(--accent5)'}
+
+  const gradeEl=document.getElementById('res-grade');
+  gradeEl.textContent=grade;
+  gradeEl.style.color=color;
+  document.getElementById('res-msg').textContent=msg;
+  document.getElementById('result-screen').style.display='block';
+}
+
+function retryQuiz(){
+  document.getElementById('result-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='none';
+  document.getElementById('start-screen').style.display='block';
+}
+</script>
+</body>
+</html>
